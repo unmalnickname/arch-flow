@@ -1,0 +1,11 @@
+{
+  "name": "arch-flow",
+  "version": "0.1.0",
+  "description": "Generate interactive architecture flow diagrams from a JSON spec",
+  "bin": {
+    "arch-flow": "./cli.js"
+  },
+  "files": ["cli.js", "template.html", "schema.json"],
+  "type": "module",
+  "license": "MIT"
+}

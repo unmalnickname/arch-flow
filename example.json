@@ -1,0 +1,240 @@
+{
+  "title": "TipTour — Architecture & Flows",
+  "subtitle": "32 components across 6 groups powering the macOS menu bar voice companion. Pick a flow on the right to highlight the path through the system.",
+  "groups": {
+    "surface":    { "color": "#06b6d4", "label": "Client Surface" },
+    "services":   { "color": "#3b82f6", "label": "Core Services" },
+    "action":     { "color": "#7c3aed", "label": "Action & Workflow" },
+    "resolution": { "color": "#a855f7", "label": "Element Resolution" },
+    "storage":    { "color": "#22c55e", "label": "Storage & Config" },
+    "build":      { "color": "#f97316", "label": "Build & External" }
+  },
+  "nodes": [
+    { "id": "n00", "title": "TipTourApp",           "sub": "@main, Sparkle, login item",                        "g": "surface",    "x": 1,   "y": 5 },
+    { "id": "n01", "title": "MenuBarPanelManager",  "sub": "NSStatusItem + NSPanel",                            "g": "surface",    "x": 1,   "y": 16 },
+    { "id": "n02", "title": "CompanionPanelView",   "sub": "SwiftUI: key, perms, toggles",                      "g": "surface",    "x": 1,   "y": 27 },
+    { "id": "n03", "title": "OverlayWindow",        "sub": "Full-screen NSPanel per monitor",                   "g": "surface",    "x": 1,   "y": 38 },
+    { "id": "n04", "title": "ResponseOverlay",      "sub": "SwiftUI bubble + waveform",                         "g": "surface",    "x": 1,   "y": 49 },
+    { "id": "n05", "title": "FloatingSessionButton", "sub": "NSPanel button, click to restore",                  "g": "surface",    "x": 1,   "y": 60 },
+    { "id": "n10", "title": "CompanionManager",     "sub": "Central state machine, ~1934 lines",                "g": "services",   "x": 17,  "y": 5 },
+    { "id": "n11", "title": "GeminiLiveSession",    "sub": "WS + audio + mic orchestrator",                     "g": "services",   "x": 17,  "y": 16 },
+    { "id": "n12", "title": "GeminiLiveClient",     "sub": "WebSocket client, PCM16 + JPEG",                    "g": "services",   "x": 17,  "y": 27 },
+    { "id": "n13", "title": "AudioPlayer",          "sub": "Streaming PCM16 24kHz playback",                    "g": "services",   "x": 17,  "y": 38 },
+    { "id": "n14", "title": "ScreenCaptureUtility", "sub": "ScreenCaptureKit multi-monitor",                    "g": "services",   "x": 17,  "y": 49 },
+    { "id": "n15", "title": "PTT ShortcutMonitor",  "sub": "CGEvent tap Ctrl+Option toggle",                    "g": "services",   "x": 17,  "y": 60 },
+    { "id": "n16", "title": "HighlightMonitor",     "sub": "CGEvent tap Ctrl+Shift brush",                      "g": "services",   "x": 17,  "y": 71 },
+    { "id": "n20", "title": "WorkflowRunner",       "sub": "Plan executor, ~1227 lines",                        "g": "action",     "x": 33,  "y": 5 },
+    { "id": "n21", "title": "WorkflowPlan Schema",  "sub": "Goal, app, steps + targetContext",                  "g": "action",     "x": 33,  "y": 16 },
+    { "id": "n22", "title": "ActionExecutor",       "sub": "CUA Driver Core adapter",                           "g": "action",     "x": 33,  "y": 27 },
+    { "id": "n23", "title": "ClickDetector",        "sub": "CGEventTap teaching mode listener",                 "g": "action",     "x": 33,  "y": 38 },
+    { "id": "n24", "title": "ScreenRecorder",       "sub": "AVAssetWriter H.264/HEVC .mov",                     "g": "action",     "x": 33,  "y": 49 },
+    { "id": "n25", "title": "ScreenshotHash",       "sub": "dHash screenshot dedup",                            "g": "action",     "x": 33,  "y": 60 },
+    { "id": "n30", "title": "AX Tree Resolver",     "sub": "AX tree walker, ~960 lines",                        "g": "resolution", "x": 49,  "y": 5 },
+    { "id": "n31", "title": "ElementResolver",      "sub": "AX \u2192 CDP \u2192 box_2d unified lookup",                 "g": "resolution", "x": 49,  "y": 20 },
+    { "id": "n32", "title": "BrowserCoordResolver", "sub": "Chromium CDP DOM coordinates",                      "g": "resolution", "x": 49,  "y": 35 },
+    { "id": "n33", "title": "FocusHighlightContext", "sub": "Spatial model for brush highlights",                "g": "resolution", "x": 49,  "y": 50 },
+    { "id": "n40", "title": "KeychainStore",        "sub": "macOS Keychain wrapper, ~108 lines",                "g": "storage",    "x": 65,  "y": 5 },
+    { "id": "n41", "title": "UserDefaults",         "sub": "Feature flags, autopilot, onboarding",              "g": "storage",    "x": 65,  "y": 16 },
+    { "id": "n42", "title": "AppBundleConfig",      "sub": "Info.plist runtime reader, ~28 lines",              "g": "storage",    "x": 65,  "y": 27 },
+    { "id": "n43", "title": "WindowPositionManager", "sub": "TCC permissions, window placement",                 "g": "storage",    "x": 65,  "y": 38 },
+    { "id": "n44", "title": "DesignSystem (DS)",    "sub": "Design tokens, ~880 lines",                         "g": "storage",    "x": 65,  "y": 49 },
+    { "id": "n50", "title": "Xcode + Sparkle",      "sub": "SwiftUI + Sparkle auto-updater",                    "g": "build",      "x": 81,  "y": 5 },
+    { "id": "n51", "title": "Cloudflare Worker",    "sub": "Worker proxy: /gemini-live-key",                    "g": "build",      "x": 81,  "y": 16 },
+    { "id": "n52", "title": "Gemini Live API",      "sub": "Google real-time bidirectional WS",                 "g": "build",      "x": 81,  "y": 38 },
+    { "id": "n53", "title": "PostHog Analytics",    "sub": "Usage tracking, ~106 lines",                        "g": "build",      "x": 81,  "y": 49 }
+  ],
+  "edges": [
+    ["n00","n01"],["n00","n10"],["n01","n02"],["n02","n10"],["n02","n40"],
+    ["n02","n03"],["n03","n10"],["n03","n04"],["n04","n03"],
+    ["n05","n10"],["n10","n11"],["n10","n14"],["n10","n20"],["n10","n30"],["n10","n40"],["n10","n42"],
+    ["n10","n43"],["n10","n05"],
+    ["n11","n12"],["n11","n14"],["n11","n10"],["n12","n13"],["n12","n11"],
+    ["n14","n24"],["n15","n10"],["n16","n03"],
+    ["n20","n22"],["n20","n23"],["n20","n31"],["n20","n03"],["n20","n02"],
+    ["n22","n20"],["n23","n20"],
+    ["n30","n10"],["n30","n31"],["n31","n30"],["n31","n32"],["n31","n20"],
+    ["n32","n31"],["n10","n33"],["n33","n30"],["n33","n10"],
+    ["n40","n10"],["n42","n10"],["n43","n10"],
+    ["n51","n52"],["n10","n51"]
+  ],
+  "flows": [
+    {
+      "id": "f00",
+      "name": "App Launch & Startup",
+      "desc": "Sparkle updater \u2192 login item \u2192 menu bar \u2192 permissions \u2192 onboarding",
+      "nodes": ["n00","n01","n02","n10","n40","n42","n43"],
+      "edges": [["n00","n01"],["n00","n10"],["n01","n02"],["n10","n40"],["n10","n42"],["n10","n43"],["n02","n10"]],
+      "steps": [
+        {"from":"TipTourApp","to":"TipTourApp","desc":"@main \u2192 CompanionAppDelegate.applicationDidFinishLaunching. UserDefaults init, version print."},
+        {"from":"TipTourApp","to":"TipTourApp","desc":"Start Sparkle auto-updater via SPUStandardUpdaterController (skipped if keys missing)."},
+        {"from":"TipTourApp","to":"TipTourApp","desc":"Register as login item via SMAppService.mainApp.register()."},
+        {"from":"TipTourApp","to":"MenuBarPanelManager","desc":"Create MenuBarPanelManager with CompanionManager. NSStatusItem + custom NSPanel."},
+        {"from":"TipTourApp","to":"CompanionManager","desc":"Call companionManager.start(). Permission checks, lazy backend setup."},
+        {"from":"CompanionManager","to":"WindowPositionManager","desc":"Check four TCC permissions: AX, Screen Capture, Mic, Screen Content."},
+        {"from":"CompanionManager","to":"CompanionPanelView","desc":"Auto-open panel if onboarding incomplete or permissions revoked."},
+        {"from":"CompanionManager","to":"KeychainStore","desc":"Check for stored Gemini API key via kSecClassGenericPassword."},
+        {"from":"CompanionManager","to":"AppBundleConfiguration","desc":"Read TipTourWorkerBaseURL from Info.plist for Worker proxy."},
+        {"from":"CompanionPanelView","to":"CompanionManager","desc":"User grants permissions + taps Start \u2192 hasCompletedOnboarding=true."}
+      ]
+    },
+    {
+      "id": "f01",
+      "name": "Push-to-Talk Voice Session",
+      "desc": "Ctrl+Option toggles Gemini Live \u2014 bidirectional voice, vision, tool calls",
+      "nodes": ["n10","n11","n12","n13","n14","n15","n20","n02","n03"],
+      "edges": [["n15","n10"],["n10","n11"],["n11","n12"],["n11","n14"],["n11","n10"],["n12","n13"],["n12","n11"],["n10","n20"],["n10","n02"]],
+      "steps": [
+        {"from":"PTT ShortcutMonitor","to":"CompanionManager","desc":"Ctrl+Option \u2192 CGEvent tap fires press/release transition."},
+        {"from":"CompanionManager","to":"GeminiLiveSession","desc":"Toggle session open (or close on second press). Lazy voiceBackend."},
+        {"from":"GeminiLiveSession","to":"GeminiLiveClient","desc":"Open bidirectional wss:// WebSocket to Gemini Live API."},
+        {"from":"GeminiLiveSession","to":"ScreenCaptureUtility","desc":"Start streaming JPEG screenshots at session start."},
+        {"from":"GeminiLiveSession","to":"CompanionManager","desc":"Mount overlay \u2014 show waveform, isActive=true."},
+        {"from":"GeminiLiveClient","to":"AudioPlayer","desc":"Route incoming PCM16 24kHz chunks to gapless AVAudioEngine queue."},
+        {"from":"GeminiLiveClient","to":"GeminiLiveSession","desc":"Deliver text transcripts + submit_workflow_plan tool calls."},
+        {"from":"GeminiLiveSession","to":"CompanionManager","desc":"Forward transcripts via onInputTranscriptUpdate + tool call via onSubmitWorkflowPlan."},
+        {"from":"CompanionManager","to":"WorkflowRunner","desc":"Hand off action plan to WorkflowRunner with operationToken UUID guard."},
+        {"from":"CompanionManager","to":"CompanionPanelView","desc":"Update voiceState: idle \u2192 listening \u2192 processing \u2192 responding."}
+      ]
+    },
+    {
+      "id": "f02",
+      "name": "Focus Highlight (Brush)",
+      "desc": "Ctrl+Shift freeform paint \u2192 FocusHighlightContext sent to Gemini",
+      "nodes": ["n16","n03","n10","n33","n30","n11"],
+      "edges": [["n16","n03"],["n03","n10"],["n10","n33"],["n33","n30"],["n30","n10"],["n10","n11"]],
+      "steps": [
+        {"from":"HighlightMonitor","to":"OverlayWindow","desc":"User holds Ctrl+Shift \u2192 CGEvent tap records mouse path begin/move/end."},
+        {"from":"OverlayWindow","to":"CompanionManager","desc":"Render translucent stroke on painted points per-screen overlay."},
+        {"from":"CompanionManager","to":"FocusHighlightContext","desc":"Intersect topmost window via CUA WindowEnumerator.visibleWindows()."},
+        {"from":"FocusHighlightContext","to":"AX Tree Resolver","desc":"Sample AXRangeForPosition at painted points, expand to word/range."},
+        {"from":"AX Tree Resolver","to":"CompanionManager","desc":"Return FocusHighlightContext: rect, element, selection, box_2d."},
+        {"from":"CompanionManager","to":"GeminiLiveSession","desc":"Send context on next voice turn for \u201crewrite this\u201d commands."}
+      ]
+    },
+    {
+      "id": "f03",
+      "name": "Autopilot Action Execution",
+      "desc": "Gemini plan \u2192 resolution \u2192 cursor flight \u2192 CUA action \u2192 post-click validation",
+      "nodes": ["n10","n11","n20","n31","n30","n32","n22","n03","n04","n02"],
+      "edges": [["n11","n10"],["n10","n20"],["n20","n31"],["n31","n30"],["n31","n32"],["n20","n03"],["n03","n04"],["n20","n22"],["n22","n20"],["n20","n02"]],
+      "steps": [
+        {"from":"GeminiLiveSession","to":"CompanionManager","desc":"Gemini calls submit_workflow_plan(goal, app, steps) with targetContext."},
+        {"from":"CompanionManager","to":"WorkflowRunner","desc":"WorkflowRunner.start() \u2014 stamps plan with operationToken UUID."},
+        {"from":"WorkflowRunner","to":"ElementResolver","desc":"Resolve step label to global AppKit CGPoint via three-tier pipeline."},
+        {"from":"ElementResolver","to":"AX Tree Resolver","desc":"Tier 1: Walk AX tree via ApplicationServices. Batched reads for 3-10x speedup."},
+        {"from":"ElementResolver","to":"BrowserCoordResolver","desc":"Tier 2: Query Chromium CDP DOM as fallback when AX returns no match."},
+        {"from":"WorkflowRunner","to":"OverlayWindow","desc":"Fly cursor to target with bezier arc animation."},
+        {"from":"OverlayWindow","to":"ResponseOverlay","desc":"Show bubble text + waveform next to cursor describing next action."},
+        {"from":"WorkflowRunner","to":"ActionExecutor","desc":"Execute CUA action: click/type/key shortcut/scroll/launch."},
+        {"from":"ActionExecutor","to":"WorkflowRunner","desc":"Post-click AX-tree fingerprint diff vs pre-click state (350ms settle)."},
+        {"from":"WorkflowRunner","to":"CompanionPanelView","desc":"Update checklist: activeStepIndex, resolved, complete states."}
+      ]
+    },
+    {
+      "id": "f04",
+      "name": "Three-Tier Element Resolution",
+      "desc": "Label \u2192 AX tree (30ms) \u2192 CDP DOM \u2192 raw Gemini box_2d",
+      "nodes": ["n30","n31","n32","n20"],
+      "edges": [["n31","n30"],["n30","n31"],["n31","n32"],["n32","n31"],["n31","n20"]],
+      "steps": [
+        {"from":"ElementResolver","to":"AX Tree Resolver","desc":"Tier 1: Walk target app AX tree. Batched AXUIElementCopyMultipleAttributeValues."},
+        {"from":"AX Tree Resolver","to":"ElementResolver","desc":"Return pixel-perfect frame in global AppKit coords (~30ms)."},
+        {"from":"ElementResolver","to":"BrowserCoordResolver","desc":"Tier 2: Query Chromium CDP DOM for browser-web controls."},
+        {"from":"BrowserCoordResolver","to":"ElementResolver","desc":"Map viewport rect to global AppKit coordinates via CDP getBoxModel."},
+        {"from":"ElementResolver","to":"ElementResolver","desc":"Tier 3: Trust Gemini raw box_2d \u2014 same model, no cross-check needed."},
+        {"from":"ElementResolver","to":"WorkflowRunner","desc":"Return resolved global AppKit CGPoint for cursor flight."}
+      ]
+    },
+    {
+      "id": "f05",
+      "name": "AX Hardening for Electron",
+      "desc": "AXManualAccessibility + 400ms timeout on every app activation",
+      "nodes": ["n10","n30"],
+      "edges": [["n10","n30"]],
+      "steps": [
+        {"from":"CompanionManager","to":"AX Tree Resolver","desc":"NSWorkspace.didActivateApplicationNotification fires on app switch."},
+        {"from":"AX Tree Resolver","to":"AX Tree Resolver","desc":"Set AXManualAccessibility=true on activated app AX element."},
+        {"from":"AX Tree Resolver","to":"AX Tree Resolver","desc":"Apply 0.4s AXUIElementSetMessagingTimeout system-wide + per-app."},
+        {"from":"AX Tree Resolver","to":"CompanionManager","desc":"Without hardening: Electron apps return ~0 AX candidates."}
+      ]
+    },
+    {
+      "id": "f06",
+      "name": "Teaching Mode Walkthrough",
+      "desc": "TipTour points \u2192 user clicks \u2192 ClickDetector auto-advances step checklist",
+      "nodes": ["n02","n10","n20","n31","n03","n23"],
+      "edges": [["n02","n10"],["n20","n31"],["n20","n03"],["n20","n23"],["n23","n20"],["n20","n02"]],
+      "steps": [
+        {"from":"CompanionPanelView","to":"CompanionManager","desc":"User toggles autopilot OFF. isAutopilotEnabled=false persisted."},
+        {"from":"WorkflowRunner","to":"ElementResolver","desc":"Resolve step target to CGPoint via three-tier pipeline."},
+        {"from":"WorkflowRunner","to":"OverlayWindow","desc":"Fly cursor to target with blue triangle bezier arc animation."},
+        {"from":"WorkflowRunner","to":"ClickDetector","desc":"Arm CGEventTap with tolerance radius around resolved target."},
+        {"from":"ClickDetector","to":"WorkflowRunner","desc":"User clicks in tolerance zone \u2192 callback fires \u2192 advance plan."},
+        {"from":"WorkflowRunner","to":"CompanionPanelView","desc":"Update checklist: mark step complete, highlight next step."}
+      ]
+    },
+    {
+      "id": "f07",
+      "name": "API Key & Authentication",
+      "desc": "User key \u2192 Keychain \u2192 optional Cloudflare Worker proxy for distribution builds",
+      "nodes": ["n02","n40","n10","n42","n51","n52"],
+      "edges": [["n02","n40"],["n40","n10"],["n10","n42"],["n10","n51"],["n51","n52"]],
+      "steps": [
+        {"from":"CompanionPanelView","to":"KeychainStore","desc":"User pastes Gemini API key into visible panel text field."},
+        {"from":"KeychainStore","to":"CompanionManager","desc":"Key persisted to macOS Keychain via SecAccessControl."},
+        {"from":"CompanionManager","to":"AppBundleConfiguration","desc":"Read TipTourWorkerBaseURL from Info.plist."},
+        {"from":"CompanionManager","to":"Cloudflare Worker","desc":"Fetch key from Worker GET /gemini-live-key (when baseURL set)."},
+        {"from":"Cloudflare Worker","to":"Gemini Live API","desc":"Worker returns API key \u2192 app opens direct WebSocket connection."}
+      ]
+    },
+    {
+      "id": "f08",
+      "name": "Workflow Safety \u2014 Pause & Resume",
+      "desc": "operationToken + app-switch pause + modal detection + post-click AX fingerprint",
+      "nodes": ["n20","n02"],
+      "edges": [["n20","n02"]],
+      "steps": [
+        {"from":"WorkflowRunner","to":"WorkflowRunner","desc":"Stamp plan with fresh operationToken UUID \u2014 stale callbacks rejected."},
+        {"from":"WorkflowRunner","to":"WorkflowRunner","desc":"Monitor NSWorkspace.didActivateApplicationNotification. Pause on unrelated app."},
+        {"from":"WorkflowRunner","to":"WorkflowRunner","desc":"Detect AXSheet/AXDialog modal mid-workflow. Pause with readable reason."},
+        {"from":"WorkflowRunner","to":"WorkflowRunner","desc":"Post-click AX-tree fingerprint hash diff vs pre-click (350ms settle)."},
+        {"from":"WorkflowRunner","to":"CompanionPanelView","desc":"Show pausedReason human-readable text with resume button."}
+      ]
+    },
+    {
+      "id": "f09",
+      "name": "Walkthrough Recording",
+      "desc": "ScreenCaptureKit + AVAssetWriter H.264/HEVC .mov to disk",
+      "nodes": ["n14","n24"],
+      "edges": [["n14","n24"]],
+      "steps": [
+        {"from":"ScreenCaptureUtility","to":"ScreenRecorder","desc":"Stream main display sample buffers via SCStream \u2192 CMSampleBufferRef."},
+        {"from":"ScreenRecorder","to":"ScreenRecorder","desc":"Write AVAssetWriter with 16-aligned dimensions, serial FIFO queue."}
+      ]
+    },
+    {
+      "id": "f10",
+      "name": "Floating Session Button",
+      "desc": "NSPanel button visible when app is backgrounded \u2014 click to restore. Excluded from screenshots.",
+      "nodes": ["n10","n05","n14"],
+      "edges": [["n10","n05"],["n05","n10"],["n10","n14"]],
+      "steps": [
+        {"from":"CompanionManager","to":"FloatingSessionButton","desc":"Session active + window not focused \u2192 show NSPanel button."},
+        {"from":"FloatingSessionButton","to":"CompanionManager","desc":"User clicks \u2192 bringMainWindowToFront() restores panel + overlay."},
+        {"from":"CompanionManager","to":"ScreenCaptureUtility","desc":"Pass NSPanel as SCContentFilter exclusion window."}
+      ]
+    },
+    {
+      "id": "f11",
+      "name": "Sparkle Auto-Update",
+      "desc": "Checks SUFeedURL + SUPublicEDKey in Info.plist, starts Sparkle updater only when configured",
+      "nodes": ["n00"],
+      "edges": [],
+      "steps": [
+        {"from":"TipTourApp","to":"TipTourApp","desc":"applicationDidFinishLaunching \u2192 startSparkleUpdater()."},
+        {"from":"TipTourApp","to":"TipTourApp","desc":"Guard: skip if SUFeedURL + SUPublicEDKey missing from Info.plist."},
+        {"from":"TipTourApp","to":"TipTourApp","desc":"updaterController.updater.start() for background update checks."}
+      ]
+    }
+  ]
+}

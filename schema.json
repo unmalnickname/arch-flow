@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["title", "groups", "nodes", "flows"],
+  "properties": {
+    "title": { "type": "string" },
+    "subtitle": { "type": "string" },
+    "groups": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["color", "label"],
+        "properties": {
+          "color": { "type": "string", "pattern": "^#" },
+          "label": { "type": "string" }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "g", "x", "y"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "sub": { "type": "string" },
+          "g": { "type": "string" },
+          "x": { "type": "number" },
+          "y": { "type": "number" }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "type": "array", "minItems": 2, "maxItems": 2 }
+    },
+    "flows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "nodes", "edges", "steps"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "desc": { "type": "string" },
+          "nodes": { "type": "array", "items": { "type": "string" } },
+          "edges": { "type": "array", "items": { "type": "array", "minItems": 2, "maxItems": 2 } },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["from", "to", "desc"],
+              "properties": {
+                "from": { "type": "string" },
+                "to": { "type": "string" },
+                "desc": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
